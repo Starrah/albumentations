@@ -9,17 +9,18 @@ INSTALL_REQUIRES = [
     "PyYAML",
     "typing-extensions>=4.9.0; python_version<'3.10'",
     "pydantic>=2.9.2",
-    "albucore==0.0.23",
+    "albucore@git+https://github.com/Starrah/albucore@0.0.23-fixed",
     "eval-type-backport; python_version<'3.10'",
 ]
 
 MIN_OPENCV_VERSION = "4.9.0.80"
 
+# TODO 由于setup.py是在独立的环境中构建wheel的，因此上面的方法不能检测到当前环境中已有的包，上面的方法是无效的！故不执行了，而是让用户手动安装opencv。
 CHOOSE_INSTALL_REQUIRES = [
-    (
-        (f"opencv-python>={MIN_OPENCV_VERSION}", f"opencv-contrib-python>={MIN_OPENCV_VERSION}", f"opencv-contrib-python-headless>={MIN_OPENCV_VERSION}"),
-        f"opencv-python-headless>={MIN_OPENCV_VERSION}",
-    ),
+    # (
+    #     (f"opencv-python>={MIN_OPENCV_VERSION}", f"opencv-contrib-python>={MIN_OPENCV_VERSION}", f"opencv-contrib-python-headless>={MIN_OPENCV_VERSION}"),
+    #     f"opencv-python-headless>={MIN_OPENCV_VERSION}",
+    # ),
 ]
 
 def choose_requirement(mains: tuple[str, ...], secondary: str) -> str:
